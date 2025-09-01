@@ -1,0 +1,299 @@
+/* Root CSS variables for themes */
+:root {
+  /* Light Theme Variables */
+  --bg-color: #f5f7fa;
+  --text-color: #333;
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+
+  --sidebar-bg-color: #2c3e50;
+  --sidebar-text-color: #ecf0f1;
+
+  --transition-speed: 0.3s;
+}
+
+/* Dark Theme */
+body.dark {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --primary-color: #0096ff;
+  --secondary-color: #95a5a6;
+  --success-color: #27ae60;
+  --danger-color: #e74c3c;
+
+  --sidebar-bg-color: #1a252f;
+  --sidebar-text-color: #bdc3c7;
+}
+
+/* Blue Theme */
+body.blue {
+  --bg-color: #e9f0fb;
+  --text-color: #1a2a6c;
+  --primary-color: #0056b3;
+  --secondary-color: #4a6fa5;
+  --success-color: #2e8b57;
+  --danger-color: #b22222;
+
+  --sidebar-bg-color: #153e7e;
+  --sidebar-text-color: #d9e3f0;
+}
+
+/* Button base styles */
+.btn {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: none;
+  padding: 0.5em 1.2em;
+  margin: 0.3em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  color: white;
+}
+
+.btn-primary.dynamic-color {
+  background-color: var(--primary-color);
+}
+.btn-secondary.dynamic-color {
+  background-color: var(--secondary-color);
+}
+.btn-success.dynamic-color {
+  background-color: var(--success-color);
+}
+.btn-danger.dynamic-color {
+  background-color: var(--danger-color);
+}
+
+.btn-primary:not(.dynamic-color) {
+  background-color: var(--primary-color);
+}
+.btn-secondary:not(.dynamic-color) {
+  background-color: var(--secondary-color);
+}
+.btn-success:not(.dynamic-color) {
+  background-color: var(--success-color);
+}
+.btn-danger:not(.dynamic-color) {
+  background-color: var(--danger-color);
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Dashboard layout */
+.dashboard {
+  display: flex;
+  height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--sidebar-bg-color);
+  color: var(--sidebar-text-color);
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color var(--transition-speed),
+    color var(--transition-speed),
+    width var(--transition-speed);
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar-header {
+  padding: 1rem;
+  font-weight: bold;
+  font-size: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+}
+
+.sidebar-nav .nav-item {
+  display: block;
+  color: var(--sidebar-text-color);
+  padding: 0.8rem 1.2rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-nav .nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.sidebar.collapsed .sidebar-header h2,
+.sidebar.collapsed .sidebar-nav .nav-item {
+  text-align: center;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-item {
+  padding-left: 0;
+  padding-right: 0;
+  white-space: normal;
+  font-size: 0.8rem;
+}
+
+/* Main content */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
+  background-color: var(--bg-color);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background-color var(--transition-speed);
+}
+
+.content {
+  padding: 1.5rem;
+  flex-grow: 1;
+}
+
+.button-samples {
+  margin-top: 2rem;
+}
+
+/* Settings button */
+.settings-btn {
+  font-size: 1rem;
+}
+
+/* Settings panel modal */
+.settings-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  max-width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+  backdrop-filter: blur(5px);
+  transform: translateX(100%);
+  transition: transform var(--transition-speed) ease;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-panel.active {
+  transform: translateX(0);
+}
+
+.settings-panel.hidden {
+  display: none;
+}
+
+.settings-content {
+  padding: 1rem;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-form fieldset {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.settings-form legend {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.settings-form label {
+  display: block;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+}
+
+.settings-form input[type="radio"],
+.settings-form input[type="checkbox"] {
+  margin-right: 0.6rem;
+}
+/* Hide sidebar header text when collapsed */
+.sidebar.collapsed .sidebar-header h2 {
+  display: none;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Optionally, show only icons or small fixed width nav items */
+.sidebar.collapsed .sidebar-nav .nav-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 0;
+  padding-right: 0;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+  .sidebar.collapsed {
+    width: 100%;
+  }
+
+  .settings-panel {
+    width: 100%;
+    height: 50vh;
+    bottom: 0;
+    top: auto;
+    transform: translateY(100%);
+  }
+  .settings-panel.active {
+    transform: translateY(0);
+  }
+}

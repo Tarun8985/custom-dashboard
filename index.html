@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customizable Dashboard </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <aside id="sidebar" class="sidebar expanded">
+      <div class="sidebar-header">
+        <h2>Dashboard</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item">Home</a>
+        <a href="#" class="nav-item">Profile</a>
+        <a href="#" class="nav-item">Reports</a>
+        <a href="#" class="nav-item">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <button id="settingsBtn" class="btn btn-primary settings-btn" aria-label="Open Settings">
+
+           <i class="fa-solid fa-gear" style="font-size:24px"></i> 
+        </button>
+      </header>
+
+      <section class="content">
+        <h1>Welcome to your Dashboard</h1>
+        <p>Customize your experience by clicking the settings button.</p>
+
+        <div class="button-samples">
+          <button class="btn btn-primary">Primary Button</button>
+          <button class="btn btn-secondary">Secondary Button</button>
+          <button class="btn btn-success">Success Button</button>
+          <button class="btn btn-danger">Danger Button</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Panel Modal -->
+  <div id="settingsPanel" class="settings-panel hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-content">
+      <header class="settings-header">
+        <h2 id="settingsTitle">Customize Dashboard</h2>
+        <button id="closeSettings" class="btn btn-secondary" aria-label="Close Settings">&times;</button>
+      </header>
+
+      <form class="settings-form" onsubmit="return false;">
+        <fieldset>
+          <legend>Theme Selector</legend>
+          <label><input type="radio" name="theme" value="light" checked /> Light</label>
+          <label><input type="radio" name="theme" value="dark" /> Dark</label>
+          <label><input type="radio" name="theme" value="blue" /> Blue</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Button Color</legend>
+          <label><input type="radio" name="buttonColor" value="primary" checked /> Primary</label>
+          <label><input type="radio" name="buttonColor" value="secondary" /> Secondary</label>
+          <label><input type="radio" name="buttonColor" value="success" /> Success</label>
+          <label><input type="radio" name="buttonColor" value="danger" /> Danger</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sidebar Customization</legend>
+          <label for="sidebarBgColor">Background Color:</label>
+          <input type="color" id="sidebarBgColor" name="sidebarBgColor" value="#2c3e50" />
+
+          <label for="sidebarTextColor">Text Color:</label>
+          <input type="color" id="sidebarTextColor" name="sidebarTextColor" value="#ecf0f1" />
+
+          <label>
+            <input type="checkbox" id="sidebarToggleCollapse" />
+            Collapse Sidebar
+          </label>
+        </fieldset>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
